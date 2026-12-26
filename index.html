@@ -3,61 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Gamezz of Gamerzzz — discover and play browser games.">
-  <title>Gamezz of Gamerzzz | Play Something Epic</title>
+  <meta name="description" content="Gamezz of Gamerzzz — discover exciting free browser games. Race, explore, solve puzzles and play instantly.">
+  <meta name="theme-color" content="#090b16">
+  <title>Gamezz of Gamerzzz | Play Beyond Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">G</span><span>GAMEZZ <b>OF</b> GAMERZZZ</span></a>
-    <nav><a href="#games">Games</a><a href="#about">About</a></nav>
-    <a class="header-cta" href="#games">Explore games <span>↗</span></a>
+    <a class="brand" href="index.html" aria-label="Gamezz of Gamerzzz home">
+      <span class="brand-mark">G<span>G</span></span>
+      <span class="brand-name">GAMEZZ <i>OF</i><br>GAMERZZZ</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="main-nav">
+      <a href="#games">Games</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-button" href="#games">PLAY NOW <span>↗</span></a>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse"></span> YOUR NEXT LEVEL STARTS HERE</p>
-        <h1>ENTER THE<br><span>GAMEVERSE.</span></h1>
-        <p class="hero-text">Discover new worlds, test your skills, and play your next favourite browser game.</p>
-        <a class="primary-btn" href="#games">Explore games <span>→</span></a>
-        <div class="hero-stats">
-          <div><strong id="game-count">01</strong><small>GAMES TO PLAY</small></div>
-          <div><strong>∞</strong><small>WAYS TO HAVE FUN</small></div>
+        <div class="live-pill"><span></span> YOUR ARCADE. YOUR RULES.</div>
+        <p class="hero-kicker">WELCOME TO THE GAMEVERSE</p>
+        <h1>PLAY BIG.<br><span>DREAM BIGGER.</span></h1>
+        <p class="hero-description">Jump into exciting worlds, beat your best score and discover your next favourite game. No downloads. Just press play.</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#games">EXPLORE GAMES <span>→</span></a>
+          <a class="button-quiet" href="#about">DISCOVER MORE</a>
+        </div>
+        <div class="hero-proof">
+          <div><strong id="game-count">03</strong><span>GAMES READY</span></div>
+          <div class="proof-divider"></div>
+          <div><strong>FREE</strong><span>TO PLAY</span></div>
+          <div class="proof-divider"></div>
+          <div><strong>∞</strong><span>FUN AHEAD</span></div>
         </div>
       </div>
-      <div class="hero-art" aria-label="Abstract neon gaming artwork">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-core"><span>GG</span></div>
-        <div class="float-tag tag-top">PLAY <b>MORE</b></div>
-        <div class="float-tag tag-bottom">LEVEL UP <b>↗</b></div>
-        <div class="hero-glow"></div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85" alt="Colourful gaming arena with screens and lights">
+          <div class="image-shade"></div>
+          <div class="hero-image-label"><span class="label-dot"></span> THE NEXT LEVEL STARTS HERE</div>
+        </div>
+        <div class="floating-card floating-card-top"><span class="floating-icon">⚡</span><span><b>READY PLAYER?</b><small>Your next adventure awaits</small></span></div>
+        <div class="floating-card floating-card-bottom"><span class="trophy">🏆</span><span><b>BEAT YOUR BEST</b><small>Challenge yourself</small></span></div>
+        <div class="visual-ring"></div>
       </div>
+    </section>
+
+    <section class="ticker" aria-label="Site features">
+      <div> <span>✦</span> INSTANT PLAY </div><b>•</b>
+      <div><span>✦</span> FREE BROWSER GAMES</div><b>•</b>
+      <div><span>✦</span> NEW CHALLENGES</div><b>•</b>
+      <div><span>✦</span> BUILT FOR FUN</div>
     </section>
 
     <section class="games-section" id="games">
-      <div class="section-heading">
-        <div><p class="eyebrow">PICK YOUR CHALLENGE</p><h2>Featured <span>games</span></h2></div>
-        <label class="search-box"><span>⌕</span><input id="game-search" type="search" placeholder="Search games..." aria-label="Search games"></label>
+      <div class="section-topline">
+        <div>
+          <p class="section-kicker">CHOOSE YOUR ADVENTURE</p>
+          <h2>FEATURED <span>GAMES</span></h2>
+          <p class="section-subtitle">Find a game. Hit play. Make it legendary.</p>
+        </div>
+        <label class="search-box"><span>⌕</span><input id="game-search" type="search" placeholder="Search games..." aria-label="Search games"><kbd>/</kbd></label>
       </div>
-      <div class="filters" id="filters">
+
+      <div class="filter-row" id="filters">
         <button class="filter active" data-category="All">All games</button>
-        <button class="filter" data-category="Racing">Racing</button>
-        <button class="filter" data-category="Arcade">Arcade</button>
-        <button class="filter" data-category="Puzzle">Puzzle</button>
+        <button class="filter" data-category="Racing">🏎 Racing</button>
+        <button class="filter" data-category="Arcade">✨ Arcade</button>
+        <button class="filter" data-category="Puzzle">🧩 Puzzle</button>
       </div>
+
       <div class="game-grid" id="game-grid"></div>
-      <p class="empty-state" id="empty-state" hidden>No games match your search. Try another name.</p>
+      <p class="empty-state" id="empty-state" hidden>No games found. Try another search.</p>
+    </section>
+
+    <section class="category-section" id="categories">
+      <div class="category-heading">
+        <p class="section-kicker">WHAT ARE YOU IN THE MOOD FOR?</p>
+        <h2>FIND YOUR <span>PLAY STYLE</span></h2>
+      </div>
+      <div class="category-grid">
+        <a class="category-tile racing-tile" href="#games" data-pick-category="Racing"><span>🏁</span><b>RACING</b><small>Feel the speed</small><i>↗</i></a>
+        <a class="category-tile arcade-tile" href="#games" data-pick-category="Arcade"><span>🌠</span><b>ARCADE</b><small>Chase the high score</small><i>↗</i></a>
+        <a class="category-tile puzzle-tile" href="#games" data-pick-category="Puzzle"><span>🧩</span><b>PUZZLE</b><small>Train your brain</small><i>↗</i></a>
+      </div>
     </section>
 
     <section class="about-section" id="about">
-      <div class="about-icon">✦</div>
-      <div><p class="eyebrow">BUILT FOR PLAYERS</p><h2>Small clicks.<br><span>Big adventures.</span></h2></div>
-      <p>Gamezz of Gamerzzz is your home for fun, quick-to-play browser games. This is the first version — more games and features can be added as the platform grows.</p>
+      <div class="about-badge">GG</div>
+      <div class="about-copy">
+        <p class="section-kicker">MADE FOR THE LOVE OF PLAY</p>
+        <h2>WELCOME TO YOUR<br><span>GAME ZONE.</span></h2>
+      </div>
+      <p>Gamezz of Gamerzzz is a growing collection of fun browser games. Pick a challenge, explore something new and enjoy the game — right from your browser.</p>
     </section>
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">G</span><span>GAMEZZ <b>OF</b> GAMERZZZ</span></a><span>© <span id="year"></span> Gamezz of Gamerzzz</span><span>Made to play.</span></footer>
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">G<span>G</span></span><span class="brand-name">GAMEZZ <i>OF</i><br>GAMERZZZ</span></a>
+    <span>© <span id="year"></span> GAMEZZ OF GAMERZZZ</span>
+    <a href="#top" class="back-top">BACK TO TOP ↑</a>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
