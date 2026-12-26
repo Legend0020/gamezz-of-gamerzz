@@ -1,27 +1,26 @@
-
 const games = [
   {
     title: "Neon Racer",
     category: "Racing",
-    description: "Dodge traffic and become a racing champion!",
+    description: "Dodge traffic, master the road and chase your high score.",
     folder: "games/neon-racer/",
-    symbol: "🏎️",
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
     tag: "PLAYABLE NOW"
   },
   {
     title: "Star Catcher",
     category: "Arcade",
-    description: "Catch stars and avoid meteors!",
+    description: "Catch shining stars and test your reflexes in this arcade challenge.",
     folder: "games/star-catcher/",
-    symbol: "🌟",
+    image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80",
     tag: "PLAYABLE NOW"
   },
   {
     title: "Memory Match",
     category: "Puzzle",
-    description: "Find all matching pairs!",
+    description: "Flip the cards, find matching pairs and sharpen your memory.",
     folder: "games/memory-match/",
-    symbol: "🧠",
+    image: "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=900&q=80",
     tag: "PLAYABLE NOW"
   }
 ];
@@ -33,34 +32,27 @@ let activeCategory = "All";
 
 function renderGames() {
   const term = search.value.trim().toLowerCase();
-
   const visible = games.filter(game =>
-    (activeCategory === "All" ||
-     game.category === activeCategory) &&
+    (activeCategory === "All" || game.category === activeCategory) &&
     (game.title.toLowerCase().includes(term) ||
      game.description.toLowerCase().includes(term))
   );
 
   grid.innerHTML = visible.map(game => `
     <article class="game-card">
-      <div class="game-art ${game.category === "Arcade" || game.category === "Puzzle" ? "arcade" : ""}">
-        <span class="art-symbol">${game.symbol}</span>
+      <div class="game-art">
+        <img src="${game.image}" alt="${game.title} game artwork" loading="lazy"
+             onerror="this.style.display='none'">
+        <span class="game-art-tag">${game.category.toUpperCase()}</span>
       </div>
       <div class="game-info">
-        <div class="game-meta">
-          <span>${game.category.toUpperCase()}</span>
-          <span>${game.tag}</span>
-        </div>
+        <div class="game-meta"><span>${game.category.toUpperCase()}</span><span>● ${game.tag}</span></div>
         <h3>${game.title}</h3>
         <p>${game.description}</p>
-        <a class="play-link"
-           href="${game.folder}index.html">
-           PLAY GAME <span>↗</span>
-        </a>
+        <a class="play-link" href="${game.folder}index.html">PLAY GAME <span>↗</span></a>
       </div>
     </article>
   `).join("");
-
   empty.hidden = visible.length !== 0;
 }
 
@@ -68,20 +60,44 @@ search.addEventListener("input", renderGames);
 
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelector(".filter.active")
-      .classList.remove("active");
-
+    document.querySelector(".filter.active")?.classList.remove("active");
     button.classList.add("active");
     activeCategory = button.dataset.category;
-
     renderGames();
   });
 });
 
-document.querySelector("#game-count").textContent =
-  String(games.length).padStart(2, "0");
+document.querySelectorAll("[data-pick-category]").forEach(tile => {
+  tile.addEventListener("click", () => {
+    const category = tile.dataset.pickCategory;
+    document.querySelectorAll(".filter").forEach(button => {
+      button.classList.toggle("active", button.dataset.category === category);
+    });
+    activeCategory = category;
+    renderGames();
+  });
+});
 
-document.querySelector("#year").textContent =
-  new Date().getFullYear();
+const menuToggle = document.querySelector("#menu-toggle");
+const nav = document.querySelector("#main-nav");
+menuToggle.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "✕" : "☰";
+});
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.textContent = "☰";
+}));
 
+document.addEventListener("keydown", event => {
+  if (event.key === "/" && document.activeElement !== search) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+
+document.querySelector("#game-count").textContent = String(games.length).padStart(2, "0");
+document.querySelector("#year").textContent = new Date().getFullYear();
 renderGames();
