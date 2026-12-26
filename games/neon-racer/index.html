@@ -1,132 +1,42 @@
-  <!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Memory Match</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      background: #080b13;
-      color: white;
-      text-align: center;
-      font-family: Arial;
-      padding: 20px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 75px);
-      gap: 10px;
-      justify-content: center;
-      margin: 25px auto;
-    }
-    .card {
-      height: 75px;
-      border: 1px solid cyan;
-      border-radius: 10px;
-      background: #243451;
-      color: white;
-      font-size: 30px;
-      cursor: pointer;
-    }
-    button.restart {
-      padding: 12px 20px;
-      border: none;
-      border-radius: 8px;
-      background: cyan;
-      font-weight: bold;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Racer | Gamezz of Gamerzzz</title>
+<link rel="stylesheet" href="../../style.css">
+<style>
+.game-page{max-width:900px;margin:45px auto;padding:0 20px}.back{color:#61e7ff;font-size:13px}.game-page h1{font:700 38px 'Space Grotesk';margin-bottom:8px}.game-page p{color:#9ba8bd;font-size:13px}.game-wrap{margin-top:25px;background:#101827;border:1px solid #ffffff20;border-radius:16px;padding:14px}.hud{display:flex;justify-content:space-between;padding:5px 5px 13px;font-weight:700;font-size:13px}canvas{display:block;width:100%;max-width:600px;height:auto;margin:auto;background:#111b2a;border-radius:10px;touch-action:none}.controls{display:flex;justify-content:center;gap:12px;margin-top:14px}.controls button,.start{border:0;border-radius:9px;padding:12px 20px;background:linear-gradient(100deg,#65e9ff,#9c80ff);color:#07101a;font-weight:800;cursor:pointer}.help{text-align:center;color:#9ba8bd;font-size:11px;margin-top:12px}
+</style>
 </head>
 <body>
-
-<h1>🧠 MEMORY MATCH</h1>
-<p>Find all matching pairs!</p>
-
-<h3>Moves: <span id="moves">0</span></h3>
-<h3>Pairs: <span id="pairs">0</span>/8</h3>
-
-<div class="grid" id="grid"></div>
-
-<button class="restart" onclick="newGame()">RESTART</button>
-
-<p id="message">Good luck!</p>
-
+<header class="site-header"><a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>GAMEZZ <b>OF</b> GAMERZZZ</span></a><a class="header-cta" href="../../index.html">← Back to games</a></header>
+<main class="game-page">
+<a class="back" href="../../index.html">← ALL GAMES</a>
+<h1>NEON RACER</h1><p>Use the arrow keys or buttons to dodge the traffic. How high can you score?</p>
+<div class="game-wrap">
+<div class="hud"><span>SCORE: <span id="score">0</span></span><span id="status">READY</span></div>
+<canvas id="game" width="600" height="650" aria-label="Neon Racer game area"></canvas>
+<div class="controls"><button id="left" aria-label="Move left">← LEFT</button><button class="start" id="start">START / RESTART</button><button id="right" aria-label="Move right">RIGHT →</button></div>
+<div class="help">Keyboard: ← → or A / D · Avoid the purple traffic cars.</div>
+</div>
+</main>
 <script>
-const symbols = [
-  "🚀", "🎮", "🏎️", "👾",
-  "⭐", "🔥", "🎯", "🪐"
-];
-
-let first = null;
-let lock = false;
-let moves = 0;
-let pairs = 0;
-
-function newGame() {
-  const cards = [...symbols, ...symbols]
-    .sort(() => Math.random() - 0.5);
-
-  first = null;
-  lock = false;
-  moves = 0;
-  pairs = 0;
-
-  document.getElementById("moves").textContent = 0;
-  document.getElementById("pairs").textContent = 0;
-  document.getElementById("message").textContent = "Good luck!";
-
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-
-  cards.forEach(symbol => {
-    const card = document.createElement("button");
-    card.className = "card";
-    card.textContent = "?";
-
-    card.onclick = () => flip(card, symbol);
-
-    grid.appendChild(card);
-  });
-}
-
-function flip(card, symbol) {
-  if (lock || card.textContent !== "?") return;
-
-  card.textContent = symbol;
-
-  if (!first) {
-    first = { card, symbol };
-    return;
-  }
-
-  moves++;
-  document.getElementById("moves").textContent = moves;
-
-  if (first.symbol === symbol) {
-    first.card.disabled = true;
-    card.disabled = true;
-    pairs++;
-
-    document.getElementById("pairs").textContent = pairs;
-    document.getElementById("message").textContent =
-      pairs === 8 ? "🎉 YOU WON!" : "Great match!";
-
-    first = null;
-  } else {
-    lock = true;
-    const previous = first;
-    first = null;
-
-    setTimeout(() => {
-      previous.card.textContent = "?";
-      card.textContent = "?";
-      lock = false;
-    }, 800);
-  }
-}
-
-newGame();
+const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d");
+const scoreEl=document.querySelector("#score"),statusEl=document.querySelector("#status");
+let player,traffic,score,playing,frame,keys={};
+function reset(){player={x:280,y:535,w:42,h:72};traffic=[];score=0;frame=0;playing=true;scoreEl.textContent="0";statusEl.textContent="GO!";requestAnimationFrame(loop)}
+function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawRoad(){ctx.fillStyle="#111a2a";ctx.fillRect(0,0,600,650);ctx.fillStyle="#1c2a40";ctx.fillRect(75,0,450,650);ctx.fillStyle="#61e7ff";ctx.fillRect(70,0,4,650);ctx.fillRect(526,0,4,650);for(let y=(frame*7)%100-100;y<650;y+=100){ctx.fillStyle="#7185a5";ctx.fillRect(195,y,5,48);ctx.fillRect(400,y,5,48)}}
+function car(x,y,color){rounded(x,y,42,72,9,color);rounded(x+7,y+12,28,19,5,"#b9efff");rounded(x+7,y+43,28,14,4,"#18263a");ctx.fillStyle="#fff2b2";ctx.fillRect(x+4,y+3,8,5);ctx.fillRect(x+30,y+3,8,5)}
+function loop(){if(!playing)return;frame++;drawRoad();if(keys.ArrowLeft||keys.a)player.x-=6;if(keys.ArrowRight||keys.d)player.x+=6;player.x=Math.max(85,Math.min(473,player.x));if(frame%52===0)traffic.push({x:95+Math.floor(Math.random()*4)*102,y:-80,s:3+Math.min(score/250,4)});traffic.forEach(t=>t.y+=t.s);traffic=traffic.filter(t=>t.y<680);traffic.forEach(t=>car(t.x,t.y,"#9b7bff"));car(player.x,player.y,"#61e7ff");score+=1;scoreEl.textContent=score;
+for(const t of traffic){if(player.x<t.x+42&&player.x+42>t.x&&player.y<t.y+72&&player.y+72>t.y){playing=false;statusEl.textContent="CRASH!";ctx.fillStyle="#070b13cc";ctx.fillRect(0,0,600,650);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 38px sans-serif";ctx.fillText("GAME OVER",300,300);ctx.font="18px sans-serif";ctx.fillText("Press START / RESTART to try again",300,340);return}}
+requestAnimationFrame(loop)}
+document.querySelector("#start").addEventListener("click",reset);
+document.addEventListener("keydown",e=>{keys[e.key]=true;if(["ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault()});
+document.addEventListener("keyup",e=>keys[e.key]=false);
+function holdButton(id,key){const b=document.querySelector(id);b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false))}
+holdButton("#left","ArrowLeft");holdButton("#right","ArrowRight");
+drawRoad();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 25px sans-serif";ctx.fillText("NEON RACER",300,300);ctx.font="15px sans-serif";ctx.fillStyle="#b8c7dc";ctx.fillText("Press START to play",300,335);
 </script>
-
 </body>
 </html>
