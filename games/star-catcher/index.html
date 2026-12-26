@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Star Catcher</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: #080b13;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+    canvas {
+      background: #17233b;
+      width: 100%;
+      max-width: 500px;
+      border: 2px solid cyan;
+      border-radius: 12px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: cyan;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🌟 STAR CATCHER</h1>
+<p>Catch stars and avoid meteors!</p>
+<h3>Score: <span id="score">0</span></h3>
+
+<canvas id="game" width="500" height="500"></canvas>
+
+<br>
+<button onclick="startGame()">START / RESTART</button>
+<p>Use LEFT and RIGHT arrow keys or A and D.</p>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const scoreText = document.getElementById("score");
+
+let player, objects, score, running, keys, frame;
+
+function startGame() {
+  player = { x: 230, y: 430, width: 40 };
+  objects = [];
+  score = 0;
+  frame = 0;
+  keys = {};
+  running = true;
+  scoreText.textContent = score;
+  requestAnimationFrame(update);
+}
+
+document.addEventListener("keydown", e => {
+  keys[e.key.toLowerCase()] = true;
+});
+document.addEventListener("keyup", e => {
+  keys[e.key.toLowerCase()] = false;
+});
+
+function update() {
+  if (!running) return;
+
+  frame++;
+  ctx.fillStyle = "#17233b";
+  ctx.fillRect(0, 0, 500, 500);
+
+  if (keys["arrowleft"] || keys["a"]) player.x -= 5;
+  if (keys["arrowright"] || keys["d"]) player.x += 5;
+
+  player.x = Math.max(0, Math.min(460, player.x));
+
+  if (frame % 45 === 0) {
+    objects.push({
+      x: Math.random() * 470,
+      y: -20,
+      type: Math.random() < 0.75 ? "⭐" : "☄️",
+      speed: 3 + score / 100
+    });
+  }
+
+  ctx.font = "35px Arial";
+  ctx.textAlign = "center";
+
+  for (let obj of objects) {
+    obj.y += obj.speed;
+    ctx.fillText(obj.type, obj.x, obj.y);
+
+    if (obj.y > 410 && obj.y < 465 &&
+        obj.x > player.x - 5 &&
+        obj.x < player.x + 45) {
+
+      if (obj.type === "⭐") {
+        score += 10;
+        scoreText.textContent = score;
+        obj.y = 600;
+      } else {
+        running = false;
+        alert("Game Over! Your score: " + score);
+        return;
+      }
+    }
+  }
+
+  objects = objects.filter(obj => obj.y < 520);
+
+  ctx.font = "40px Arial";
+  ctx.fillText("🚀", player.x + 20, 460);
+
+  requestAnimationFrame(update);
+}
+
+ctx.fillStyle = "white";
+ctx.font = "25px Arial";
+ctx.textAlign = "center";
+ctx.fillText("Press START to play", 250, 250);
+</script>
+
+</body>
+</html>
