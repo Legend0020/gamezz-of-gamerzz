@@ -30,6 +30,14 @@ const games = [
     description: "Spend a fictional $700 billion fortune on cars, mansions, jets, islands and more!",
     folder: "games/spend-the-billionaire/",
     image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+    tag: "PLAYABLE NOW"
+  },
+  {
+    title: "Supermarket Tycoon",
+    category: "Arcade",
+    description: "Stock shelves, set prices, hire staff and build your own supermarket empire.",
+    folder: "games/supermarket-tycoon/",
+    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80",
     tag: "NEW GAME"
   }
 ];
