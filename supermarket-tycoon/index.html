@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supermarket Tycoon</title>
+<style>
+:root{--bg:#101722;--panel:#192433;--panel2:#202e40;--line:#304258;--text:#edf4fb;--muted:#9db0c5;--green:#62d69a;--gold:#ffc966;--red:#ff7777;--blue:#78baff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#20364b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#26384c;color:var(--text);padding:10px 13px;border-radius:10px;font-weight:700}button:hover{filter:brightness(1.13)}button:disabled{opacity:.4;cursor:not-allowed}
+.top{position:sticky;top:0;z-index:5;background:#101722ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:.5px;font-size:19px}.brand span{color:var(--green)}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:var(--panel);border:1px solid var(--line);padding:7px 11px;border-radius:10px;min-width:105px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:16px;font-variant-numeric:tabular-nums}
+main{max-width:1250px;margin:22px auto;padding:0 16px}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;background:linear-gradient(120deg,#234a4a,#1b3044 65%,#24314c);padding:22px;border:1px solid #3b5e65;border-radius:18px}.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 5px}.hero p{margin:0;color:#c2d6df}.hero .day{font-size:13px;color:var(--green);font-weight:800;letter-spacing:1px}.hero-actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--green);color:#10251c;border-color:var(--green)}.gold{background:#604b25;border-color:#8d713b;color:#ffe0a0}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px;margin-top:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.panel h2{margin:0 0 12px;font-size:18px}.muted{color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:var(--green);color:#10251c;border-color:var(--green)}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px}.prodtop{display:flex;justify-content:space-between;gap:8px}.emoji{font-size:26px}.product h3{margin:4px 0;font-size:15px}.product p{margin:2px 0 9px;color:var(--muted);font-size:12px}.product .row{display:flex;justify-content:space-between;align-items:center;gap:6px}.product button{padding:7px 9px;font-size:12px}.pill{font-size:11px;border-radius:99px;padding:3px 7px;background:#30465b;color:#c5d9ed}.bar{height:7px;background:#101a26;border-radius:99px;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:var(--green)}.side-stack{display:grid;gap:16px;align-content:start}.metricrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #2b3b4e}.metricrow:last-child{border:0}.good{color:var(--green)}.bad{color:var(--red)}.notice{background:#2a3a4b;border-left:3px solid var(--gold);padding:10px 12px;border-radius:8px;color:#d8e5f0;font-size:13px;margin-top:10px}.upgrade{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2b3b4e}.upgrade:last-child{border:0}.upgrade small{display:block;color:var(--muted)}.upgrade button{white-space:nowrap}.log{max-height:170px;overflow:auto;font-size:12px;color:#b9c9d8}.log div{padding:5px 0;border-bottom:1px solid #29394b}.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.stats{width:100%}.stat{flex:1;min-width:90px}}@media(max-width:450px){.product-grid{grid-template-columns:1fr}.stat b{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">🛒 MARKET<span>TYCOON</span></div>
+ <div class="stats">
+  <div class="stat"><small>AVAILABLE CASH</small><b id="cash">$12,000</b></div>
+  <div class="stat"><small>STORE VALUE</small><b id="value">$12,000</b></div>
+  <div class="stat"><small>REPUTATION</small><b id="rep">⭐ 50</b></div>
+  <div class="stat"><small>DAY</small><b id="day">1</b></div>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="day" id="status">DAY 1 · STORE CLOSED</div><h1>Build your supermarket empire.</h1><p>Stock shelves, set prices, hire staff and grow from a small neighbourhood shop into a retail giant.</p></div>
+  <div class="hero-actions"><button class="primary" id="openBtn">▶ Open for the day</button><button id="nextBtn" disabled>End day & collect results →</button></div>
+ </section>
+ <div class="layout">
+  <section class="panel">
+   <h2>📦 Inventory & pricing</h2>
+   <div class="tabs" id="filters">
+    <button class="active" data-cat="All">All</button><button data-cat="Fresh">🥬 Fresh</button><button data-cat="Grocery">🥫 Grocery</button><button data-cat="Drinks">🥤 Drinks</button><button data-cat="Household">🧻 Household</button>
+   </div>
+   <div class="product-grid" id="products"></div>
+  </section>
+  <aside class="side-stack">
+   <section class="panel"><h2>📊 Store performance</h2>
+    <div class="metricrow"><span class="muted">Today's customers</span><b id="customers">—</b></div>
+    <div class="metricrow"><span class="muted">Sales revenue</span><b id="sales">—</b></div>
+    <div class="metricrow"><span class="muted">Operating costs</span><b id="costs">—</b></div>
+    <div class="metricrow"><span class="muted">Net profit</span><b id="profit">—</b></div>
+    <div class="metricrow"><span class="muted">Store capacity</span><b id="capacity">30 customers</b></div>
+    <div class="notice" id="tip">Tip: Keep popular products in stock and avoid setting prices too high.</div>
+   </section>
+   <section class="panel"><h2>🏗️ Upgrades & staff</h2><div id="upgrades"></div></section>
+   <section class="panel"><h2>📋 Store journal</h2><div class="log" id="log"><div>Day 1: You opened the doors to your new store. Good luck!</div></div></section>
+  </aside>
+ </div>
+ <div class="footer">Supermarket Tycoon · A fictional business simulation · No real money involved</div>
+</main>
+<script>
+const catalog=[
+ {id:"bread",name:"Fresh bread",cat:"Fresh",icon:"🍞",cost:1.2,price:2.5,stock:24,demand:1.25},
+ {id:"milk",name:"Farm milk",cat:"Fresh",icon:"🥛",cost:1.5,price:3,stock:20,demand:1.2},
+ {id:"apples",name:"Apples",cat:"Fresh",icon:"🍎",cost:.7,price:1.8,stock:30,demand:1.1},
+ {id:"eggs",name:"Eggs (6 pack)",cat:"Fresh",icon:"🥚",cost:1.8,price:3.5,stock:16,demand:1.05},
+ {id:"rice",name:"Rice (1 kg)",cat:"Grocery",icon:"🍚",cost:1.4,price:2.8,stock:25,demand:1.1},
+ {id:"pasta",name:"Pasta",cat:"Grocery",icon:"🍝",cost:.9,price:2.2,stock:22,demand:.9},
+ {id:"cereal",name:"Breakfast cereal",cat:"Grocery",icon:"🥣",cost:2,price:4,stock:14,demand:.85},
+ {id:"chocolate",name:"Chocolate",cat:"Grocery",icon:"🍫",cost:.8,price:2,stock:28,demand:1.25},
+ {id:"water",name:"Mineral water",cat:"Drinks",icon:"💧",cost:.35,price:1.2,stock:40,demand:1.35},
+ {id:"juice",name:"Orange juice",cat:"Drinks",icon:"🧃",cost:1.1,price:2.6,stock:20,demand:1.0},
+ {id:"soda",name:"Soft drink",cat:"Drinks",icon:"🥤",cost:.6,price:1.8,stock:30,demand:1.2},
+ {id:"soap",name:"Soap",cat:"Household",icon:"🧼",cost:.75,price:1.9,stock:20,demand:.8},
+ {id:"tissue",name:"Tissues",cat:"Household",icon:"🧻",cost:1,price:2.4,stock:18,demand:.75},
+ {id:"detergent",name:"Laundry detergent",cat:"Household",icon:"🫧",cost:2.8,price:5.5,stock:12,demand:.7}
+];
+let state={cash:12000,rep:50,day:1,level:1,staff:1,marketing:0,storage:1,open:false,items:{},last:null,log:[]};
+catalog.forEach(p=>state.items[p.id]={stock:p.stock,price:p.price});
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const el=id=>document.getElementById(id);
+let category="All";
+function log(msg){state.log.unshift("Day "+state.day+": "+msg);state.log=state.log.slice(0,18);el("log").innerHTML=state.log.map(x=>"<div>"+x+"</div>").join("")}
+function render(){
+ el("cash").textContent=money(state.cash);el("value").textContent=money(state.cash+state.level*3500+state.storage*500+state.staff*300);
+ el("rep").textContent="⭐ "+Math.round(state.rep);el("day").textContent=state.day;
+ el("status").textContent=`DAY ${state.day} · ${state.open?"STORE OPEN":"STORE CLOSED"}`;
+ el("openBtn").disabled=state.open;el("nextBtn").disabled=!state.open;
+ el("capacity").textContent=(30+(state.level-1)*25)+" customers";
+ const visible=catalog.filter(p=>category==="All"||p.cat===category);
+ el("products").innerHTML=visible.map(p=>{let s=state.items[p.id];return `<article class="product"><div class="prodtop"><span class="emoji">${p.icon}</span><span class="pill">${p.cat}</span></div><h3>${p.name}</h3><p>Wholesale ${money(p.cost)} · Suggested retail ${money(p.price)}</p><div class="row"><b>${money(s.price)}</b><span class="muted">${s.stock} in stock</span></div><div class="bar"><i style="width:${Math.min(100,s.stock/Math.max(1,p.stock*2)*100)}%"></i></div><div class="row"><button onclick="adjustPrice('${p.id}',-0.25)" ${state.open?"disabled":""}>− Price</button><button onclick="adjustPrice('${p.id}',0.25)" ${state.open?"disabled":""}>+ Price</button><button onclick="restock('${p.id}')" ${state.open?"disabled":""}>Restock ${money(p.cost*10)}</button></div></article>`}).join("");
+ const u=[
+  ["Bigger store","More room for customers (+25 capacity)",3500*state.level,()=>{state.level++;log("Expanded the store. More customers can shop now.")}],
+  ["Hire a team member","Faster service, more daily customers",1800*state.staff,()=>{state.staff++;log("Hired a new team member.")}],
+  ["Storage upgrade","More space for incoming stock",1200*state.storage,()=>{state.storage++;log("Upgraded the stockroom.")}],
+  ["Local advertising","Boost customer traffic for 3 days",900*(state.marketing+1),()=>{state.marketing+=3;log("Started a local advertising campaign.")}]
+ ];
+ el("upgrades").innerHTML=u.map((x,i)=>`<div class="upgrade"><div><b>${x[0]}</b><small>${x[1]}</small><small>${money(x[2])}</small></div><button onclick="buyUpgrade(${i})" ${state.open||state.cash<x[2]?"disabled":""}>Buy</button></div>`).join("");
+ if(state.last){el("customers").textContent=state.last.customers;el("sales").textContent=money(state.last.sales);el("costs").textContent=money(state.last.costs);el("profit").innerHTML=`<span class="${state.last.profit>=0?"good":"bad"}">${money(state.last.profit)}</span>`}
+}
+function adjustPrice(id,delta){let p=catalog.find(x=>x.id===id),s=state.items[id];s.price=Math.max(p.cost*1.05,Math.round((s.price+delta)*100)/100);render()}
+function restock(id){let p=catalog.find(x=>x.id===id),s=state.items[id],qty=10,cost=p.cost*qty;if(state.cash<cost){alert("Not enough cash to restock this product.");return}if(s.stock+qty>p.stock*2+state.storage*15){alert("Not enough shelf and storage space. Upgrade storage first.");return}state.cash-=cost;s.stock+=qty;log(`Restocked ${qty} units of ${p.name}.`);render()}
+function buyUpgrade(i){let x=[
+ [3500*state.level,()=>{state.level++;log("Expanded the store. More customers can shop now.")}],
+ [1800*state.staff,()=>{state.staff++;log("Hired a new team member.")}],
+ [1200*state.storage,()=>{state.storage++;log("Upgraded the stockroom.")}],
+ [900*(state.marketing+1),()=>{state.marketing+=3;log("Started a local advertising campaign.")}]
+ ][i];if(state.cash<x[0])return;state.cash-=x[0];x[1]();render()}
+function openDay(){
+ if(state.open)return;state.open=true;log("Doors opened. Customers are arriving!");render();
+}
+function closeDay(){
+ if(!state.open)return;
+ let capacity=30+(state.level-1)*25+state.staff*8;
+ let traffic=Math.round((18+state.rep*.48+state.marketing*3+Math.random()*12)* (1+(state.level-1)*.12));
+ let customers=Math.min(capacity,traffic),sales=0,cogs=0,served=0,missed=0;
+ for(let i=0;i<customers;i++){
+  let basket=Math.random()<.35?3:2, ids=[...catalog].sort(()=>Math.random()-.5);
+  for(let j=0;j<basket;j++){
+   let p=ids[j],s=state.items[p.id];
+   let priceFactor=Math.max(.25,1-(s.price/p.price-1)*.85);
+   if(s.stock>0 && Math.random()<p.demand*priceFactor*.72){
+    s.stock--;sales+=s.price;cogs+=p.cost;served++;
+   }else if(s.stock<=0)missed++;
+  }
+ }
+ let wages=state.staff*75+state.level*25, rent=120+state.level*85, utilities=45+state.level*20;
+ let marketingCost=state.marketing>0?50:0,costs=cogs+wages+rent+utilities+marketingCost,profit=sales-costs;
+ state.cash+=profit;state.rep=Math.max(0,Math.min(100,state.rep+(profit>0?1.2:-1.5)+(missed>8?-2:0)));
+ state.last={customers,sales,costs,profit};state.open=false;
+ if(state.marketing>0)state.marketing--;
+ log(`${customers} customers visited. ${served} items sold; ${missed} unavailable item requests. ${profit>=0?"Profit":"Loss"}: ${money(profit)}.`);
+ if(state.cash<0){state.rep=Math.max(0,state.rep-5);log("Warning: cash is negative. Improve margins or reduce costs.");}
+ state.day++;render();
+}
+el("openBtn").addEventListener("click",openDay);el("nextBtn").addEventListener("click",closeDay);
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelector("#filters .active").classList.remove("active");b.classList.add("active");category=b.dataset.cat;render()}));
+render();
+</script>
+</body>
+</html>
