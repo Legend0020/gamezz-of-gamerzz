@@ -1,3 +1,4 @@
+
 const games = [
   {
     title: "Neon Racer",
@@ -22,6 +23,14 @@ const games = [
     folder: "games/memory-match/",
     image: "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=900&q=80",
     tag: "PLAYABLE NOW"
+  },
+  {
+    title: "Spend the Billionaire's Money",
+    category: "Arcade",
+    description: "Spend a fictional $700 billion fortune on cars, mansions, jets, islands and more!",
+    folder: "games/spend-the-billionaire/",
+    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+    tag: "NEW GAME"
   }
 ];
 
